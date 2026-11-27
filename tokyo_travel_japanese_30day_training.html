@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東京旅行實戰日文｜30日造句訓練</title>
+<style>
+:root{--bg:#0b1020;--panel:#131c30;--panel2:#1a2942;--text:#edf3ff;--muted:#a8b8d1;--line:#2b3d59;--accent:#77dfba;--blue:#91bbff;--gold:#ffd48a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC","Hiragino Sans",sans-serif;line-height:1.65}
+header{padding:30px 20px;background:linear-gradient(140deg,#153152,#10172a);border-bottom:1px solid var(--line)}header,main{max-width:1200px;margin:auto}header h1{margin:0;font-size:clamp(1.5rem,4vw,2.35rem)}header p{margin:8px 0 0;color:var(--muted)}
+main{padding:18px}.topgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}
+aside,.lesson,.intro,.week{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+aside{align-self:start;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+select,button,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}.daylist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.daybtn{padding:8px 4px;font-size:.9rem}.daybtn.done{border-color:var(--accent);color:var(--accent)}.daybtn.active{background:#254467;border-color:var(--blue)}
+.progress{height:8px;background:#26354c;border-radius:10px;overflow:hidden;margin:9px 0}.progress span{height:100%;display:block;background:var(--accent);width:0;transition:.25s}
+h2{margin:0 0 12px}h3{color:var(--blue);margin:18px 0 8px;font-size:1.05rem}.muted{color:var(--muted)}.tag{font-size:.82rem;padding:3px 9px;border-radius:20px;background:#243958;color:#c7dcff;display:inline-block;margin:2px}
+.jp{font-size:1.12rem;font-weight:700}.meaning{color:var(--accent)}.box{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:var(--blue)}
+textarea{width:100%;min-height:100px;resize:vertical;background:#0f192a}.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hint{border-left:3px solid var(--gold);padding:9px 12px;background:#282638;border-radius:6px}.hidden{display:none}.complete{background:#173c33;border-color:#36765c;color:#c2f6df}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){main{padding:12px}.topgrid{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none}.daylist{grid-template-columns:repeat(6,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>🇯🇵 東京旅行實戰日文｜30日造句訓練</h1>
+<p>由 N5 入門開始：每日15–20分鐘，從單字、助詞、句型到自己造句與情境對話。可離線使用，學習進度會保存在此瀏覽器。</p></header>
+<main>
+<div class="intro" style="margin-bottom:16px">
+<h2>學習路線</h2>
+<div class="cols">
+<div class="box"><span class="tag">Week 1</span><b>生存日文</b><div class="muted">基本句型、數字、時間、請求、提問</div></div>
+<div class="box"><span class="tag">Week 2</span><b>食｜餐廳 & 咖啡店</b><div class="muted">點餐、問菜單、偏好、付款、壽司</div></div>
+<div class="box"><span class="tag">Week 3</span><b>買｜購物</b><div class="muted">價錢、尺寸、試穿、退稅、便利店</div></div>
+<div class="box"><span class="tag">Week 4</span><b>行｜交通 & 住宿</b><div class="muted">搭車、問路、酒店、寄存、突發情況</div></div>
+</div>
+<div class="progress"><span id="progressBar"></span></div><div id="progressText" class="muted">完成 0 / 30 課</div>
+</div>
+<div class="topgrid">
+<aside>
+<h2>📅 選擇課程</h2><label for="weekSelect">按週篩選</label><select id="weekSelect" style="width:100%;margin-top:6px"><option value="all">全部30日</option><option value="1">第1週｜生存日文</option><option value="2">第2週｜飲食</option><option value="3">第3週｜購物</option><option value="4">第4週｜交通住宿</option></select>
+<div class="daylist" id="dayList"></div>
+<div class="box"><b>每日訓練流程</b><ol class="muted"><li>單字先讀出聲</li><li>理解句型結構</li><li>替換詞語造句</li><li>寫下自己答案</li><li>完成情境挑戰</li></ol></div>
+<button id="reset" style="width:100%">重設完成紀錄</button>
+</aside>
+<div id="lessonArea"></div>
+</div>
+</main><footer>學習小提示：先求「可以清楚表達」，再慢慢追求更自然的日本人說法。</footer>
+<script>
+const lessons=[
+{w:1,t:"打招呼與自我介紹",scene:"初次見面、店員或旅途中簡單交流",words:[["こんにちは","你好（白天）"],["ありがとうございます","謝謝"],["すみません","不好意思／唔該"],["香港","香港"],["旅行","旅行"]],grammar:"私は香港から来ました。／私は旅行中です。",meaning:"我從香港來。／我正在旅行。",pattern:"私は＿＿です。／＿＿から来ました。",examples:["私は香港人です。","香港から来ました。","旅行中です。"],challenge:"用日文介紹自己：來自香港、正在日本旅行。"},
+{w:1,t:"です／じゃありません：是與不是",scene:"簡單介紹身份、確認物品或狀況",words:[["これ","這個"],["それ","那個"],["ホテル","酒店"],["予約","預約"],["大丈夫","沒問題／OK"]],grammar:"これはホテルの予約です。／これは私の荷物じゃありません。",meaning:"這是酒店預訂。／這不是我的行李。",pattern:"＿＿は＿＿です。／＿＿は＿＿じゃありません。",examples:["これは私の荷物です。","これは予約です。","それは私のものじゃありません。"],challenge:"造句：這是我的護照；那不是我的行李。"},
+{w:1,t:"これ・それ・あれ：指示物品",scene:"指住商品、餐牌或物品",words:[["これ","這個（近自己）"],["それ","那個（近對方）"],["あれ","那個（遠處）"],["何","什麼"],["ください","請給我"]],grammar:"これは何ですか。／これをください。",meaning:"這是什麼？／請給我這個。",pattern:"＿＿は何ですか。／＿＿をください。",examples:["これは何ですか。","これをください。","あれは何ですか。"],challenge:"指住一件商品，問「這是什麼？」再說「請給我這個」。"},
+{w:1,t:"數字與價錢",scene:"購物、買票、付款",words:[["いくら","多少錢"],["円","日圓"],["千","一千"],["高い","貴"],["安い","便宜"]],grammar:"これはいくらですか。／千円です。",meaning:"這個多少錢？／一千日圓。",pattern:"＿＿はいくらですか。",examples:["これはいくらですか。","二千円です。","ちょっと高いですね。"],challenge:"問一件商品價錢，並說「有點貴」。"},
+{w:1,t:"時間與日期",scene:"約時間、說明今日行程",words:[["今日","今日"],["明日","明日"],["昨日","昨日"],["何時","幾點"],["午前／午後","上午／下午"]],grammar:"何時に行きますか。／10時に行きます。",meaning:"幾點去？／10點去。",pattern:"＿＿に＿＿ます。",examples:["9時に起きます。","10時に出ます。","明日行きます。"],challenge:"說出：明日早上10點出發。"},
+{w:1,t:"請求與禮貌用語",scene:"請人幫忙、請對方稍等",words:[["お願いします","拜託／麻煩"],["ください","請給／請做"],["待つ","等"],["もう一度","再一次"],["ゆっくり","慢慢"]],grammar:"もう一度お願いします。／ゆっくり話してください。",meaning:"請再說一次。／請慢慢說。",pattern:"＿＿をお願いします。／＿＿してください。",examples:["もう一度お願いします。","ゆっくり話してください。","少し待ってください。"],challenge:"請對方慢慢說、再說一次，並請稍等。"},
+{w:1,t:"疑問句：問人、問地方",scene:"遇到不懂就用簡單問題求助",words:[["どこ","哪裡"],["誰","誰"],["何","什麼"],["いつ","何時"],["どう","怎樣"]],grammar:"トイレはどこですか。／これは何ですか。",meaning:"洗手間在哪裡？／這是什麼？",pattern:"＿＿はどこですか。／＿＿は何ですか。",examples:["駅はどこですか。","入口はどこですか。","これは何ですか。"],challenge:"問車站、洗手間、入口在哪裡。"},
+{w:2,t:"餐廳入座：幾位？",scene:"進餐廳、等位、安排座位",words:[["二人","兩位"],["一人","一位"],["予約","預約"],["席","座位"],["店内","店內"]],grammar:"二人です。／予約していません。",meaning:"兩位。／沒有預約。",pattern:"＿＿人です。／予約しています。",examples:["二人です。","一人です。","予約していません。"],challenge:"告訴店員你們兩位，沒有預約。"},
+{w:2,t:"點餐：我要這個",scene:"看餐牌、點食物和飲品",words:[["メニュー","餐牌"],["これ","這個"],["注文","點餐"],["コーヒー","咖啡"],["水","水"]],grammar:"これをお願いします。／コーヒーをください。",meaning:"麻煩要這個。／請給我咖啡。",pattern:"＿＿をください。／＿＿をお願いします。",examples:["コーヒーをください。","これをお願いします。","水をお願いします。"],challenge:"點一杯咖啡、一杯水，以及餐牌上指住的食物。"},
+{w:2,t:"壽司店：魚種與數量",scene:"壽司、刺身、迴轉壽司",words:[["まぐろ","吞拿魚"],["サーモン","三文魚"],["えび","蝦"],["一皿","一碟"],["おすすめ","推薦"]],grammar:"まぐろを二皿ください。／おすすめは何ですか。",meaning:"請給我兩碟吞拿魚。／有什麼推薦？",pattern:"＿＿を＿＿ください。／おすすめは何ですか。",examples:["サーモンを一皿ください。","まぐろを二皿ください。","おすすめは何ですか。"],challenge:"點兩碟吞拿魚，並問店員推薦什麼。"},
+{w:2,t:"飲食偏好與限制",scene:"不吃某種食物、要求調整",words:[["好き","喜歡"],["苦手","不太擅長／不喜歡"],["抜き","不要／去掉"],["少なめ","少一點"],["辛い","辣"]],grammar:"わさび抜きでお願いします。／辛いものは苦手です。",meaning:"請不要芥末。／我不太吃辣。",pattern:"＿＿抜きでお願いします。／＿＿は苦手です。",examples:["わさび抜きでお願いします。","辛いものは苦手です。","氷少なめでお願いします。"],challenge:"要求不要芥末、少冰，並表示不太吃辣。"},
+{w:2,t:"咖啡店：外帶或堂食",scene:"咖啡店買飲品、選尺寸",words:[["店内","堂食"],["持ち帰り","外帶"],["サイズ","尺寸"],["アイス","冰"],["ホット","熱"]],grammar:"持ち帰りです。／アイスコーヒーをお願いします。",meaning:"外帶。／麻煩一杯冰咖啡。",pattern:"＿＿でお願いします。／＿＿をお願いします。",examples:["持ち帰りです。","店内でお願いします。","アイスコーヒーをお願いします。"],challenge:"點一杯熱咖啡，選擇堂食；再練習外帶說法。"},
+{w:2,t:"付款與分開結帳",scene:"付款、信用卡、分開付款",words:[["会計","結帳"],["カード","卡"],["現金","現金"],["別々","分開"],["レシート","收據"]],grammar:"カードで払えますか。／別々にお願いします。",meaning:"可以用卡付款嗎？／請分開結帳。",pattern:"＿＿で払えますか。／＿＿にお願いします。",examples:["カードで払えますか。","現金で払います。","別々にお願いします。"],challenge:"問能否刷卡、要求分開結帳，並索取收據。"},
+{w:2,t:"餐廳實戰：完整點餐",scene:"由入店到點餐的完整流程",words:[["二人","兩位"],["注文","點餐"],["おすすめ","推薦"],["追加","追加"],["会計","結帳"]],grammar:"二人です。おすすめをお願いします。これを追加してください。",meaning:"兩位。請推薦。請追加這個。",pattern:"入店→人數→點餐→追加→結帳",examples:["二人です。","おすすめは何ですか。","これを追加してください。"],challenge:"模擬完整餐廳對話：入座、點餐、追加一項、付款。"},
+{w:3,t:"便利店：買日常用品",scene:"買飲品、袋、熱食",words:[["袋","袋"],["温める","加熱"],["箸","筷子"],["ストロー","吸管"],["いります","需要"]],grammar:"袋をお願いします。／温めてください。",meaning:"請給我袋。／請加熱。",pattern:"＿＿をお願いします。／＿＿てください。",examples:["袋をお願いします。","温めてください。","ストローをください。"],challenge:"買便當，請店員加熱、給筷子及袋。"},
+{w:3,t:"問價、比較與折扣",scene:"看商品價錢、比較兩件商品",words:[["値段","價錢"],["もう少し","再一點"],["安い","便宜"],["高い","貴"],["割引","折扣"]],grammar:"もう少し安いものはありますか。",meaning:"有再便宜一點的嗎？",pattern:"もっと＿＿ものはありますか。",examples:["もっと安いものはありますか。","これはいくらですか。","割引はありますか。"],challenge:"問有沒有更便宜的款式、是否有折扣。"},
+{w:3,t:"衣服：尺寸與試穿",scene:"服裝店試穿、詢問尺寸",words:[["試着","試穿"],["サイズ","尺寸"],["大きい","大"],["小さい","小"],["ちょうど","剛好"]],grammar:"試着できますか。／少し大きいです。",meaning:"可以試穿嗎？／有點大。",pattern:"＿＿できますか。／少し＿＿です。",examples:["試着できますか。","少し大きいです。","ちょうどいいです。"],challenge:"問可否試穿、表示尺寸太大、問有沒有細一個尺寸。"},
+{w:3,t:"顏色與款式",scene:"指定顏色、款式、尋找商品",words:[["黒","黑"],["白","白"],["赤","紅"],["色","顏色"],["別の","其他"]],grammar:"別の色はありますか。／黒が欲しいです。",meaning:"有其他顏色嗎？／我想要黑色。",pattern:"＿＿が欲しいです。／＿＿はありますか。",examples:["黒が欲しいです。","別の色はありますか。","白はありますか。"],challenge:"問有沒有黑色、白色，並說想要黑色款。"},
+{w:3,t:"購物：想買與決定",scene:"確認商品、表達購買",words:[["買う","買"],["これ","這個"],["決める","決定"],["お願いします","麻煩"],["包む","包裝"]],grammar:"これにします。／これを買います。",meaning:"我決定要這個。／我買這個。",pattern:"＿＿にします。／＿＿を買います。",examples:["これにします。","これを買います。","プレゼント用にお願いします。"],challenge:"比較後決定買某件商品，並問可否包裝成禮物。"},
+{w:3,t:"百貨公司與樓層",scene:"找品牌、樓層、服務櫃台",words:[["何階","幾樓"],["売り場","售貨區"],["案内","指引"],["免税","免稅"],["出口","出口"]],grammar:"＿＿は何階ですか。／免税カウンターはどこですか。",meaning:"＿＿在幾樓？／免稅櫃台在哪裡？",pattern:"＿＿は何階ですか。／＿＿はどこですか。",examples:["靴売り場は何階ですか。","免税カウンターはどこですか。","出口はどこですか。"],challenge:"問鞋區在哪層、免稅櫃台在哪裡。"},
+{w:3,t:"退稅：旅行購物用語",scene:"免稅櫃台、護照、手續",words:[["パスポート","護照"],["免税","免稅"],["手続き","手續"],["レシート","收據"],["こちら","這邊"]],grammar:"免税手続きはこちらですか。／パスポートを見せます。",meaning:"免稅手續在這裡嗎？／出示護照。",pattern:"＿＿はこちらですか。／＿＿を見せます。",examples:["免税カウンターはこちらですか。","パスポートを見せます。","レシートは必要ですか。"],challenge:"詢問免稅櫃台位置，說自己有護照，問收據是否需要。"},
+{w:3,t:"購物：完整情境挑戰",scene:"由找商品到試穿、購買、退稅",words:[["探す","找"],["試着","試穿"],["色","顏色"],["買う","買"],["免税","免稅"]],grammar:"探しています。／試着できますか。／これにします。",meaning:"我正在找。／可以試穿嗎？／我決定要這個。",pattern:"找商品→問款→試穿→決定→付款",examples:["黒い靴を探しています。","試着できますか。","これにします。"],challenge:"模擬百貨公司購物：找黑鞋、問尺寸、試穿、買下及問退稅。"},
+{w:4,t:"車站：問方向",scene:"找出口、月台、車站設施",words:[["出口","出口"],["改札","閘口"],["ホーム","月台"],["右","右"],["左","左"]],grammar:"出口はどこですか。／右ですか、左ですか。",meaning:"出口在哪裡？／是右邊還是左邊？",pattern:"＿＿はどこですか。／＿＿ですか。",examples:["改札はどこですか。","ホームはどこですか。","右ですか、左ですか。"],challenge:"問閘口、月台、出口位置，確認方向。"},
+{w:4,t:"搭電車：目的地與轉車",scene:"問去某站、轉線、確認方向",words:[["東京駅","東京站"],["乗り換え","轉車"],["何番線","幾號月台"],["行く","去"],["次","下一個"]],grammar:"東京駅に行きますか。／どこで乗り換えますか。",meaning:"這班去東京站嗎？／在哪裡轉車？",pattern:"＿＿に行きますか。／どこで＿＿ますか。",examples:["東京駅に行きますか。","どこで乗り換えますか。","何番線ですか。"],challenge:"問列車是否去東京站、在哪站轉車、幾號月台。"},
+{w:4,t:"交通：買票與IC卡",scene:"車票、充值、入閘",words:[["切符","車票"],["チャージ","充值"],["改札","閘口"],["残高","餘額"],["使う","使用"]],grammar:"チャージできますか。／このカードは使えますか。",meaning:"可以充值嗎？／這張卡可以用嗎？",pattern:"＿＿できますか。／＿＿は使えますか。",examples:["チャージできますか。","このカードは使えますか。","切符を買いたいです。"],challenge:"問如何充值、卡能否使用、如何買車票。"},
+{w:4,t:"問路：去某地方",scene:"問景點、餐廳、商店方向",words:[["近い","近"],["遠い","遠"],["歩く","行"],["まっすぐ","直行"],["曲がる","轉彎"]],grammar:"ここから近いですか。／まっすぐ行ってください。",meaning:"由這裡近嗎？／請直行。",pattern:"ここから＿＿ですか。／＿＿行ってください。",examples:["ここから近いですか。","まっすぐ行ってください。","右に曲がってください。"],challenge:"問景點遠不遠、請對方指示直行或轉彎。"},
+{w:4,t:"酒店：入住與預約",scene:"Check-in、確認訂房",words:[["チェックイン","入住"],["予約","預約"],["名前","名字"],["パスポート","護照"],["部屋","房間"]],grammar:"予約しています。／チェックインお願いします。",meaning:"我有預約。／麻煩辦理入住。",pattern:"＿＿しています。／＿＿お願いします。",examples:["予約しています。","チェックインお願いします。","名前は＿＿です。"],challenge:"向酒店職員表示有預約、報姓名、辦理入住。"},
+{w:4,t:"酒店：寄存行李與設施",scene:"入住前後寄行李、問早餐與設施",words:[["荷物","行李"],["預ける","寄存"],["朝食","早餐"],["何時","幾點"],["Wi-Fi","Wi-Fi"]],grammar:"荷物を預けてもいいですか。／朝食は何時ですか。",meaning:"可以寄存行李嗎？／早餐幾點？",pattern:"＿＿てもいいですか。／＿＿は何時ですか。",examples:["荷物を預けてもいいですか。","朝食は何時ですか。","Wi-Fiのパスワードは何ですか。"],challenge:"問可否寄存行李、早餐時間、Wi-Fi密碼。"},
+{w:4,t:"問題與求助：聽不懂、遺失物",scene:"溝通困難、找失物、請人幫忙",words:[["分かりません","不明白"],["忘れる","忘記"],["落とす","掉"],["助ける","幫助"],["確認","確認"]],grammar:"日本語がよく分かりません。／財布を落としました。",meaning:"我不太明白日文。／我掉了銀包。",pattern:"＿＿が分かりません。／＿＿を落としました。",examples:["日本語がよく分かりません。","財布を落としました。","手伝ってください。"],challenge:"說自己聽不懂日文、掉了銀包、請對方幫忙。"},
+{w:4,t:"旅行綜合：自己組句",scene:"自由應用時間、地點、工具、物件、請求",words:[["昨日","昨日"],["今日","今日"],["場所","地點"],["方法","方法"],["理由","理由"]],grammar:"時間＋場所で＋物を＋動詞。／＿＿たいです。",meaning:"用時間、場所、物件、動作組句；「たい」表示想做。",pattern:"私は＿＿に＿＿で＿＿を＿＿ました。／＿＿たいです。",examples:["昨日、上野で寿司を食べました。","東京駅でお土産を買いたいです。","ホテルで少し休みたいです。"],challenge:"自己造5句旅行日記：食、買、行、飲、想做的事。"},
+{w:4,t:"畢業任務：東京一日情境對話",scene:"早餐→搭車→購物→餐廳→酒店",words:[["行く","去"],["食べる","吃"],["買う","買"],["聞く","問"],["お願いする","請求"]],grammar:"把已學句型串成對話：＿＿です／＿＿をください／＿＿はどこですか／＿＿たいです。",meaning:"不靠逐字背稿，按情境自己選句型表達。",pattern:"出發→交通→問路→購物→食飯→返回酒店",examples:["駅はどこですか。","これをください。","カードで払えますか。","ホテルに帰りたいです。"],challenge:"完成一段至少8句的旅行對話，盡量不看例句；遇到不懂用簡單日文求助。"}
+];
+let current=0,done=JSON.parse(localStorage.getItem("jpTravelDone30")||"[]");
+const dayList=document.getElementById("dayList"), area=document.getElementById("lessonArea"),weekSelect=document.getElementById("weekSelect");
+function updateProgress(){let n=done.length;document.getElementById("progressBar").style.width=(n/30*100)+"%";document.getElementById("progressText").textContent=`完成 ${n} / 30 課（${Math.round(n/30*100)}%）`}
+function renderDays(){dayList.innerHTML="";lessons.forEach((l,i)=>{if(weekSelect.value!=="all"&&String(l.w)!==weekSelect.value)return;let b=document.createElement("button");b.className="daybtn"+(done.includes(i)?" done":"")+(i===current?" active":"");b.textContent=(i+1)+(done.includes(i)?" ✓":"");b.title=l.t;b.onclick=()=>{current=i;renderLesson();renderDays()};dayList.appendChild(b)})}
+function renderLesson(){const l=lessons[current];area.innerHTML=`<article class="lesson">
+<div class="muted">第 ${current+1} / 30 課 · 第 ${l.w} 週</div><h2>${l.t}</h2><span class="tag">情境：${l.scene}</span>
+<h3>① 今日單字</h3><table class="table"><thead><tr><th>日文</th><th>中文</th></tr></thead><tbody>${l.words.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td></tr>`).join("")}</tbody></table>
+<h3>② 今日句型</h3><div class="box"><div class="jp">${l.grammar}</div><p class="meaning">${l.meaning}</p><div class="muted">造句骨架：${l.pattern}</div></div>
+<h3>③ 例句跟讀</h3>${l.examples.map((e,i)=>`<div class="box"><b>例 ${i+1}</b><div class="jp">${e}</div></div>`).join("")}
+<h3>④ 自己造句（寫下你的答案）</h3><textarea id="myAnswer" placeholder="在這裡寫日文句子……">${localStorage.getItem("jpTravelAnswer"+current)||""}</textarea>
+<div class="hint"><b>⑤ 今日情境挑戰：</b>${l.challenge}</div>
+<div class="actionrow"><button onclick="saveAnswer()">💾 儲存答案</button><button id="markBtn" onclick="toggleDone()">${done.includes(current)?"✓ 已完成（點擊取消）":"標記今日完成"}</button><button onclick="prevLesson()" ${current===0?"disabled":""}>← 上一課</button><button onclick="nextLesson()" ${current===29?"disabled":""}>下一課 →</button></div>
+<div class="muted" id="saveMsg" style="margin-top:8px"></div></article>`}
+function saveAnswer(){let v=document.getElementById("myAnswer").value;localStorage.setItem("jpTravelAnswer"+current,v);document.getElementById("saveMsg").textContent="已儲存於此裝置的瀏覽器。"}
+function toggleDone(){if(done.includes(current))done=done.filter(x=>x!==current);else done.push(current);localStorage.setItem("jpTravelDone30",JSON.stringify(done));renderLesson();renderDays();updateProgress()}
+function prevLesson(){if(current>0){current--;renderLesson();renderDays()}}
+function nextLesson(){if(current<29){current++;renderLesson();renderDays()}}
+weekSelect.onchange=renderDays;
+document.getElementById("reset").onclick=()=>{if(confirm("確定重設30日完成紀錄？")){done=[];localStorage.removeItem("jpTravelDone30");updateProgress();renderDays();renderLesson()}};
+renderDays();renderLesson();updateProgress();
+</script></body></html>
