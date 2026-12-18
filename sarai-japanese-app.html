@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>サライ (Sarai) — Japanese Vocabulary & Quiz App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slate: { 850: '#151e2e', 950: '#090e17' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #090e17;
+      color: #f1f5f9;
+    }
+    .jp-font { font-family: 'Noto Sans JP', sans-serif; }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-rose-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-sky-500 flex items-center justify-center shadow-lg shadow-rose-500/20">
+          <i data-lucide="music" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight jp-font flex items-center gap-2">
+            サライ <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">N3–N1 Vocab</span>
+          </h1>
+          <p class="text-xs text-slate-400">加山雄三 & 谷村新司 — Japanese Study Studio</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Audio Toggle -->
+        <button id="audioToggleBtn" onclick="toggleAudio()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">
+          <i id="audioIcon" data-lucide="volume-2" class="w-4 h-4 text-sky-400"></i>
+          <span id="audioLabel">Audio: ON</span>
+        </button>
+
+        <!-- External YouTube Link -->
+        <a href="https://www.youtube.com/results?search_query=%E3%82%B5%E3%83%A9%E3%82%A4+%E5%8A%A0%E5%B1%B1%E9%9B%84%E4%B8%89+%E8%B0%B7%E6%9D%91%E6%96%B0%E5%8F%B8" target="_blank" rel="noopener noreferrer"
+           class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-rose-600 hover:bg-rose-500 text-white transition-colors shadow-lg shadow-rose-600/20">
+          <i data-lucide="youtube" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Watch on YouTube</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- Embedded YouTube Card -->
+    <section class="glass-card rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-0">
+        <div class="lg:col-span-2 aspect-video bg-slate-900 relative">
+          <!-- YouTube Embed (Search/Performance Embed fallback) -->
+          <iframe 
+            class="w-full h-full"
+            src="https://www.youtube.com/embed?listType=search&list=%E3%82%B5%E3%83%A9%E3%82%A4+%E5%8A%A0%E5%B1%B1%E9%9B%84%E4%B8%89+%E8%B0%B7%E6%9D%91%E6%96%B0%E5%8F%B8"
+            title="サライ - 加山雄三 & 谷村新司"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="p-6 flex flex-col justify-between bg-slate-900/60">
+          <div>
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-sky-400 mb-2">About the Song</span>
+            <h2 class="text-xl font-bold mb-3 jp-font">サライ (Sarai)</h2>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Composed by Yuzo Kayama with lyrics by Shinji Tanimura, <em>Sarai</em> reflects on leaving one's hometown to pursue dreams, enduring loneliness in the city, and holding onto cherished memories under a spring sky of falling cherry blossoms.
+            </p>
+            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700/60 text-xs text-slate-300 jp-font">
+              <p class="text-rose-300 mb-1 font-medium">「サクラ吹雪の サライの空は / 哀しい程 青く澄んで 胸が震えた」</p>
+              <p class="text-slate-400">Find full licensed lyrics via Google Search.</p>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>40 Key Vocabulary Items</span>
+            <span>Interactive Audio Quiz</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual-Tab Navigation -->
+    <div class="flex justify-center">
+      <div class="inline-flex p-1.5 rounded-2xl bg-slate-900 border border-slate-800 shadow-lg">
+        <button id="tabVocabBtn" onclick="switchTab('vocab')"
+          class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sky-500 text-white shadow-md">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          詞の語彙 (Vocabulary)
+        </button>
+        <button id="tabQuizBtn" onclick="switchTab('quiz')"
+          class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white">
+          <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+          クイズ (Quiz)
+        </button>
+      </div>
+    </div>
+
+    <!-- TAB 1: Vocabulary Guide -->
+    <section id="vocabSection" class="space-y-6 fade-in">
+      <!-- Search / Filter Bar -->
+      <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full sm:w-96">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="searchInput" type="text" oninput="filterVocab()" placeholder="Search kanji, kana, romaji, or English..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors" />
+        </div>
+        <div class="flex items-center gap-2 text-xs text-slate-400">
+          <span id="vocabCount" class="font-semibold text-sky-400">40</span> words displayed
+        </div>
+      </div>
+
+      <!-- Vocab Grid -->
+      <div id="vocabGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: Interactive Quiz -->
+    <section id="quizSection" class="hidden fade-in max-w-3xl mx-auto">
+      <div id="quizCard" class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-800 space-y-6">
+        <!-- Top Status Bar -->
+        <div class="flex items-center justify-between text-sm">
+          <span class="font-medium text-slate-400">Question <span id="qCurrent" class="text-white font-bold">1</span> / <span id="qTotal">40</span></span>
+          <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold">
+            Score: <span id="qScore">0</span>
+          </span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="qProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-rose-500 transition-all duration-300" style="width: 2.5%;"></div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="py-4 text-center space-y-4">
+          <span id="qPos" class="inline-block text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700"></span>
+          <div class="flex items-center justify-center gap-3">
+            <h3 id="qWord" class="text-4xl sm:text-5xl font-bold jp-font text-white tracking-wide"></h3>
+            <button onclick="speakCurrentQuizWord()" title="Pronounce word"
+              class="p-2.5 rounded-full bg-slate-800 hover:bg-sky-500/20 text-sky-400 border border-slate-700 hover:border-sky-500/50 transition-all">
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <p id="qReading" class="text-sm text-rose-300 font-medium"></p>
+
+          <div class="mt-4 p-4 rounded-xl bg-slate-900/80 border border-slate-800 inline-block max-w-full">
+            <p class="text-xs uppercase tracking-wider text-slate-500 mb-1">Context Example</p>
+            <p id="qContext" class="text-base jp-font text-slate-200"></p>
+          </div>
+        </div>
+
+        <!-- Options Grid -->
+        <div id="qOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Feedback & Next Button -->
+        <div id="qFeedbackArea" class="hidden pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div id="qFeedbackText" class="text-sm font-medium"></div>
+          <button onclick="nextQuestion()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+            Next Question <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- End of Quiz Screen -->
+      <div id="quizEndCard" class="hidden glass-card rounded-2xl p-8 text-center shadow-2xl border border-slate-800 space-y-6">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-rose-500 to-sky-500 flex items-center justify-center shadow-lg">
+          <i data-lucide="trophy" class="w-8 h-8 text-white"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold mb-1">Quiz Complete!</h2>
+          <p class="text-slate-400 text-sm">You completed all 40 vocabulary questions from <em>Sarai</em>.</p>
+        </div>
+        <div class="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-rose-400">
+          <span id="finalScore">0</span> / 40
+        </div>
+        <p id="finalCommentary" class="text-slate-200 max-w-md mx-auto leading-relaxed"></p>
+        <button onclick="restartQuiz()" class="px-8 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold transition-colors inline-flex items-center gap-2 shadow-lg shadow-rose-600/20">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Try Again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>Interactive Japanese Study App for <strong class="text-slate-200">サライ (Sarai)</strong></p>
+      <a href="https://www.youtube.com/results?search_query=%E3%82%B5%E3%83%A9%E3%82%A4+%E5%8A%A0%E5%B1%B1%E9%9B%84%E4%B8%89+%E8%B0%B7%E6%9D%91%E6%96%B0%E5%8F%B8" target="_blank" rel="noopener noreferrer"
+         class="flex items-center gap-1.5 text-rose-400 hover:text-rose-300 transition-colors">
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Watch on YouTube
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // 40 Key Vocabulary Words from Sarai
+    const vocabData = [
+      { kanji: "遠い", kana: "とおい", romaji: "tooi", eng: "far, distant", pos: "i-Adjective", desc: "Refers to physical distance or a far-off dream.", context: "遠い夢を追いかけて街へ出た。" },
+      { kanji: "夢", kana: "ゆめ", romaji: "yume", eng: "dream, aspiration", pos: "Noun", desc: "A goal or hope for the future, as well as a sleeping dream.", context: "この街で夢をあきらめない。" },
+      { kanji: "捨てる", kana: "すてる", romaji: "suteru", eng: "to throw away, abandon", pos: "Verb (Ichidan)", desc: "To give up on or leave something behind.", context: "遠い夢をすてきれずにいる。" },
+      { kanji: "故郷", kana: "ふるさと", romaji: "furusato", eng: "hometown, birthplace", pos: "Noun", desc: "Evokes deep nostalgia for where one grew up.", context: "愛する故郷へいつか帰る。" },
+      { kanji: "穏やか", kana: "おだやか", romaji: "odayaka", eng: "calm, gentle, peaceful", pos: "na-Adjective", desc: "Describes serene weather, light, or temperament.", context: "穏やかな春の陽射しが届く。" },
+      { kanji: "春", kana: "はる", romaji: "haru", eng: "spring", pos: "Noun", desc: "Season of new beginnings, graduations, and departures.", context: "穏やかな春の朝に旅立つ。" },
+      { kanji: "陽射し", kana: "ひざし", romaji: "hizashi", eng: "sunlight, rays of sun", pos: "Noun", desc: "Warm beams of sunlight shining down.", context: "春の陽射しが駅舎にゆれる。" },
+      { kanji: "揺れる", kana: "ゆれる", romaji: "yureru", eng: "to sway, flicker, shake", pos: "Verb (Ichidan)", desc: "Gentle movement of light, trees, or emotions.", context: "木漏れ日が地面でゆれている。" },
+      { kanji: "駅舎", kana: "えきしゃ", romaji: "ekisha", eng: "station building", pos: "Noun", desc: "Often evokes a nostalgic rural wooden train station.", context: "小さな駅舎から汽車が出る。" },
+      { kanji: "別離", kana: "わかれ", romaji: "wakare", eng: "parting, separation", pos: "Noun", desc: "A poetic reading of 'wakareru' emphasizing farewell.", context: "別離のつらさより希望がつよい。" },
+      { kanji: "悲しみ", kana: "かなしみ", romaji: "kanashimi", eng: "sadness, sorrow", pos: "Noun", desc: "Noun form of 悲しい (kanashii).", context: "悲しみを越えて前へ進む。" },
+      { kanji: "憧憬", kana: "あこがれ", romaji: "akogare", eng: "longing, yearning", pos: "Noun", desc: "Literary kanji for longing toward a dream or ideal.", context: "未来への憧憬を胸に抱く。" },
+      { kanji: "淋しさ", kana: "さびしさ", romaji: "sabishisa", eng: "loneliness", pos: "Noun", desc: "The feeling of being alone after parting.", context: "淋しさと背中あわせの旅。" },
+      { kanji: "背中あわせ", kana: "せなかあわせ", romaji: "senaka-awase", eng: "back-to-back, side by side", pos: "Noun / Expression", desc: "Two opposing feelings existing right next to each other.", context: "希望と不安は背中あわせだ。" },
+      { kanji: "ひとりきり", kana: "ひとりきり", romaji: "hitorikiri", eng: "all alone, solitary", pos: "Noun / Adverb", desc: "Completely by oneself with no companions.", context: "ひとりきりの旅立ちを迎える。" },
+      { kanji: "旅立ち", kana: "たびだち", romaji: "tabidachi", eng: "departure on a journey", pos: "Noun", desc: "Setting off on a new chapter of life.", context: "春は新しい旅立ちの季節だ。" },
+      { kanji: "汽車", kana: "きしゃ", romaji: "kisha", eng: "train (steam/classic)", pos: "Noun", desc: "Classic nostalgic word for train in Japanese ballads.", context: "動き始めた汽車の窓辺を見る。" },
+      { kanji: "窓辺", kana: "まどべ", romaji: "madobe", eng: "by the window", pos: "Noun", desc: "The space right beside a window.", context: "窓辺から流れる景色を見つめる。" },
+      { kanji: "景色", kana: "けしき", romaji: "keshiki", eng: "scenery, view", pos: "Noun", desc: "The landscape passing by outside.", context: "まぶたを閉じれば浮かぶ景色。" },
+      { kanji: "じっと", kana: "じっと", romaji: "jitto", eng: "fixedly, motionlessly", pos: "Adverb", desc: "Staring intently without moving or blinking.", context: "流れる景色をじっと見ていた。" },
+      { kanji: "桜吹雪", kana: "さくらふぶき", romaji: "sakura fubuki", eng: "flurry of cherry blossoms", pos: "Noun", desc: "Falling petals swirling like a snowstorm.", context: "サクラ吹雪の舞う春の空。" },
+      { kanji: "空", kana: "そら", romaji: "sora", eng: "sky", pos: "Noun", desc: "Often symbolizes hope, home, and vastness.", context: "サライの空は青く澄んでいる。" },
+      { kanji: "哀しい", kana: "かなしい", romaji: "kanashii", eng: "sad, poignant", pos: "i-Adjective", desc: "A poetic kanji conveying bittersweet beauty.", context: "哀しいほど美しい夕暮れだ。" },
+      { kanji: "澄む", kana: "すむ", romaji: "sumu", eng: "to become clear", pos: "Verb (Godan)", desc: "Used for pure air, clear water, or a crisp sky.", context: "冬の朝は空が青く澄む。" },
+      { kanji: "震える", kana: "ふるえる", romaji: "furueru", eng: "to tremble, shiver", pos: "Verb (Ichidan)", desc: "Physical shaking from emotion, awe, or cold.", context: "感動で胸が熱く震えた。" },
+      { kanji: "恋に破れる", kana: "こいにやぶれる", romaji: "koi ni yabureru", eng: "to be heartbroken", pos: "Expression", desc: "Literally 'to be defeated in love.'", context: "恋に破れて眠れぬ夜を過ごす。" },
+      { kanji: "過ごす", kana: "すごす", romaji: "sugosu", eng: "to spend (time)", pos: "Verb (Godan)", desc: "How one passes hours, days, or seasons.", context: "静かに夜を過ごしている。" },
+      { kanji: "窓ガラス越し", kana: "まどガラスごし", romaji: "mado-garasu goshi", eng: "through the windowpane", pos: "Noun", desc: "Looking at something on the other side of glass.", context: "窓ガラス越しに夜空の星を見た。" },
+      { kanji: "夜空", kana: "よぞら", romaji: "yozora", eng: "night sky", pos: "Noun", desc: "The dark sky filled with stars.", context: "都会の夜空は星が少ない。" },
+      { kanji: "追う", kana: "おう", romaji: "ou", eng: "to chase, pursue", pos: "Verb (Godan)", desc: "Used for chasing dreams or goals.", context: "若い頃は夢を追って走った。" },
+      { kanji: "街角", kana: "まちかど", romaji: "machikado", eng: "street corner", pos: "Noun", desc: "A corner or intersection in a busy city.", context: "朝の街角は人でいっぱいだ。" },
+      { kanji: "群れ", kana: "むれ", romaji: "mure", eng: "crowd, group, flock", pos: "Noun", desc: "A large moving group of people or animals.", context: "人の群れに埋もれながら歩く。" },
+      { kanji: "埋もれる", kana: "うもれる", romaji: "umoreru", eng: "to be buried in", pos: "Verb (Ichidan)", desc: "Feeling lost or hidden inside a crowd.", context: "都会の群れに埋もれてしまう。" },
+      { kanji: "募る", kana: "つのる", romaji: "tsunoru", eng: "to grow stronger", pos: "Verb (Godan)", desc: "Used for longing, sadness, or memories intensifying.", context: "離れるほど想いが募る。" },
+      { kanji: "想い", kana: "おもい", romaji: "omoi", eng: "feeling, thought, emotion", pos: "Noun", desc: "Deeper, more heartfelt kanji than 思い.", context: "故郷への想いは忘れられない。" },
+      { kanji: "包む", kana: "つつむ", romaji: "tsutsumu", eng: "to wrap, surround", pos: "Verb (Godan)", desc: "Being gently embraced by warmth or love.", context: "父と母の愛に包まれて育った。" },
+      { kanji: "暮らし", kana: "くらし", romaji: "kurashi", eng: "daily life, living", pos: "Noun", desc: "One's everyday way of living.", context: "穏やかな日々の暮らしを思う。" },
+      { kanji: "なぞる", kana: "なぞる", romaji: "nazoru", eng: "to trace over", pos: "Verb (Godan)", desc: "Tracing lines or reliving memories gently.", context: "古い記憶をなぞりながら生きる。" },
+      { kanji: "瞼", kana: "まぶた", romaji: "mabuta", eng: "eyelid", pos: "Noun", desc: "Closing one's eyelids to picture a memory.", context: "まぶたを閉じれば故郷が浮かぶ。" },
+      { kanji: "浮かぶ", kana: "うかぶ", romaji: "ukabu", eng: "to float, come to mind", pos: "Verb (Godan)", desc: "A scene or memory surfacing clearly in one's mind.", context: "懐かしい景色が心に浮かぶ。" }
+    ];
+
+    // App State
+    let audioEnabled = true;
+    let quizIndex = 0;
+    let score = 0;
+    let quizOrder = [];
+    let answeredCurrent = false;
+
+    // Initialize Icons & Render
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      renderVocab(vocabData);
+      initQuiz();
+    });
+
+    // Audio TTS via Web Speech API
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('audioIcon');
+      const label = document.getElementById('audioLabel');
+      if (audioEnabled) {
+        icon.setAttribute('data-lucide', 'volume-2');
+        icon.className = 'w-4 h-4 text-sky-400';
+        label.textContent = 'Audio: ON';
+      } else {
+        icon.setAttribute('data-lucide', 'volume-x');
+        icon.className = 'w-4 h-4 text-slate-500';
+        label.textContent = 'Audio: OFF';
+        window.speechSynthesis.cancel();
+      }
+      lucide.createIcons();
+    }
+
+    function speakJapanese(text) {
+      if (!audioEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'ja-JP';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playChime(isCorrect) {
+      if (!audioEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.type = isCorrect ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(isCorrect ? 523.25 : 220, ctx.currentTime);
+        if (isCorrect) {
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.15);
+        } else {
+          osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.2);
+        }
+        gain.gain.setValueAtTime(0.1, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    // Tab Switching
+    function switchTab(tab) {
+      const vocabSection = document.getElementById('vocabSection');
+      const quizSection = document.getElementById('quizSection');
+      const tabVocabBtn = document.getElementById('tabVocabBtn');
+      const tabQuizBtn = document.getElementById('tabQuizBtn');
+
+      if (tab === 'vocab') {
+        vocabSection.classList.remove('hidden');
+        quizSection.classList.add('hidden');
+        tabVocabBtn.className = 'flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all bg-sky-500 text-white shadow-md';
+        tabQuizBtn.className = 'flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white';
+      } else {
+        vocabSection.classList.add('hidden');
+        quizSection.classList.remove('hidden');
+        tabQuizBtn.className = 'flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all bg-rose-500 text-white shadow-md';
+        tabVocabBtn.className = 'flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white';
+      }
+      lucide.createIcons();
+    }
+
+    // Render Vocab Cards
+    function renderVocab(list) {
+      const grid = document.getElementById('vocabGrid');
+      document.getElementById('vocabCount').textContent = list.length;
+      grid.innerHTML = list.map(item => `
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-sky-500/40 transition-all group">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <div class="text-xs text-rose-300 font-medium jp-font">${item.kana}</div>
+                <h3 class="text-2xl font-bold jp-font text-white group-hover:text-sky-300 transition-colors">${item.kanji}</h3>
+                <div class="text-xs text-slate-400">${item.romaji}</div>
+              </div>
+              <button onclick="speakJapanese('${item.kana}')" title="Listen"
+                class="p-2 rounded-xl bg-slate-800 hover:bg-sky-500/20 text-sky-400 border border-slate-700 hover:border-sky-500/50 transition-all shrink-0">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-sm font-semibold text-sky-300">${item.eng}</span>
+            </div>
+            <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 mb-3">${item.pos}</span>
+            <p class="text-xs text-slate-300 leading-relaxed mb-3">${item.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-800/80">
+            <p class="text-[11px] uppercase tracking-wider text-slate-500 mb-1">Context</p>
+            <p class="text-xs jp-font text-slate-200">${item.context}</p>
+          </div>
+        </article>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function filterVocab() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = vocabData.filter(v =>
+        v.kanji.toLowerCase().includes(q) ||
+        v.kana.toLowerCase().includes(q) ||
+        v.romaji.toLowerCase().includes(q) ||
+        v.eng.toLowerCase().includes(q)
+      );
+      renderVocab(filtered);
+    }
+
+    // Quiz Logic
+    function shuffle(arr) {
+      return arr.slice().sort(() => Math.random() - 0.5);
+    }
+
+    function initQuiz() {
+      quizOrder = shuffle(vocabData);
+      quizIndex = 0;
+      score = 0;
+      document.getElementById('qTotal').textContent = quizOrder.length;
+      document.getElementById('quizCard').classList.remove('hidden');
+      document.getElementById('quizEndCard').classList.add('hidden');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answeredCurrent = false;
+      const current = quizOrder[quizIndex];
+      document.getElementById('qCurrent').textContent = quizIndex + 1;
+      document.getElementById('qScore').textContent = score;
+      document.getElementById('qProgressBar').style.width = `${((quizIndex + 1) / quizOrder.length) * 100}%`;
+
+      document.getElementById('qPos').textContent = current.pos;
+      document.getElementById('qWord').textContent = current.kanji;
+      document.getElementById('qReading').textContent = `${current.kana} (${current.romaji})`;
+      document.getElementById('qContext').textContent = current.context;
+      document.getElementById('qFeedbackArea').classList.add('hidden');
+
+      // Generate 3 wrong options + 1 correct option
+      const distractors = shuffle(vocabData.filter(v => v.kanji !== current.kanji)).slice(0, 3);
+      const options = shuffle([current, ...distractors]);
+      const labels = ['A', 'B', 'C', 'D'];
+
+      const qOptions = document.getElementById('qOptions');
+      qOptions.innerHTML = options.map((opt, idx) => `
+        <button onclick="checkAnswer(this, '${opt.kanji.replace(/'/g, "\\'")}', '${current.kanji.replace(/'/g, "\\'")}')"
+          class="option-btn text-left p-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/60 transition-all flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-slate-800 border border-slate-600 flex items-center justify-center text-xs font-bold text-slate-300 shrink-0">${labels[idx]}</span>
+          <span class="text-sm font-medium text-slate-100">${opt.eng}</span>
+        </button>
+      `).join('');
+    }
+
+    function speakCurrentQuizWord() {
+      speakJapanese(quizOrder[quizIndex].kana);
+    }
+
+    function checkAnswer(btn, selectedKanji, correctKanji) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      const isCorrect = selectedKanji === correctKanji;
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach(b => b.disabled = true);
+
+      const feedbackText = document.getElementById('qFeedbackText');
+      if (isCorrect) {
+        score++;
+        document.getElementById('qScore').textContent = score;
+        btn.classList.remove('bg-slate-900', 'border-slate-700');
+        btn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-200');
+        feedbackText.innerHTML = `<span class="text-emerald-400 font-bold">Correct!</span> Great job!`;
+        playChime(true);
+      } else {
+        btn.classList.remove('bg-slate-900', 'border-slate-700');
+        btn.classList.add('bg-rose-500/20', 'border-rose-500', 'text-rose-200');
+        feedbackText.innerHTML = `<span class="text-rose-400 font-bold">Not quite.</span> Correct answer: <span class="text-white font-semibold">${quizOrder[quizIndex].eng}</span>`;
+        playChime(false);
+      }
+
+      document.getElementById('qFeedbackArea').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function nextQuestion() {
+      quizIndex++;
+      if (quizIndex >= quizOrder.length) {
+        showEndScreen();
+      } else {
+        loadQuestion();
+      }
+    }
+
+    function showEndScreen() {
+      document.getElementById('quizCard').classList.add('hidden');
+      document.getElementById('quizEndCard').classList.remove('hidden');
+      document.getElementById('finalScore').textContent = score;
+
+      const pct = (score / quizOrder.length) * 100;
+      let msg = '';
+      if (pct >= 90) msg = 'Outstanding! You have mastered the poetic vocabulary of Sarai.';
+      else if (pct >= 70) msg = 'Great work! You have a strong grasp of the song’s key words.';
+      else if (pct >= 50) msg = 'Nice effort! Review the Vocabulary tab and give it another shot.';
+      else msg = 'Good start! Spend a few minutes listening to the audio cards and try again.';
+      document.getElementById('finalCommentary').textContent = msg;
+      lucide.createIcons();
+    }
+
+    function restartQuiz() {
+      initQuiz();
+    }
+  </script>
+</body>
+</html>
